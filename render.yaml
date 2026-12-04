@@ -1,0 +1,31 @@
+# ============================================================
+# RENDER BLUEPRINT — Tugas Individu 8 (materi Pertemuan 13)
+# Deployment aplikasi Flask profil mahasiswa ke cloud platform.
+#
+# Cara pakai:
+#   1. Push seluruh project (termasuk file ini) ke repository GitHub.
+#   2. Masuk render.com -> New -> Blueprint -> pilih repository.
+#   3. Render membaca file ini otomatis: build & start command serta
+#      environment variable terisi tanpa diketik manual.
+#   4. Tekan Apply/Deploy; setelah selesai aplikasi online di
+#      https://<nama-service>.onrender.com (HTTPS otomatis dari Render).
+#
+# Rahasia TIDAK ditulis di file ini: generateValue: true menyuruh Render
+# membuat kunci acak saat deploy (setara secrets.token_hex(32)).
+# ============================================================
+
+services:
+  - type: web
+    name: profil-mahasiswa
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true          # kunci session cookie (acak otomatis)
+      - key: JWT_SECRET_KEY
+        generateValue: true          # kunci tanda tangan token JWT (acak otomatis)
+      - key: SESSION_COOKIE_SECURE
+        value: "1"                   # production ber-HTTPS -> cookie Secure aktif
+      # FLASK_DEBUG sengaja TIDAK diisi -> debugger mati di production

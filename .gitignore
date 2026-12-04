@@ -1,0 +1,11 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Rahasia (materi Pertemuan 13: .env jangan pernah di-push ke GitHub!)
+.env
+
+# Sistem
+.DS_Store
+Thumbs.db

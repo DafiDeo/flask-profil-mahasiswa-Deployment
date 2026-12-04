@@ -1,0 +1,23 @@
+{# Tugas Individu 8 — halaman error 403 Forbidden.
+   Ditampilkan oleh error handler saat decorator role_required menemukan
+   peran yang tidak sesuai: user SUDAH login, tetapi bukan admin. #}
+{% extends "base.html" %}
+
+{% block title %}403 — Akses Ditolak{% endblock %}
+
+{% block content %}
+<section class="halaman-error container py-5 text-center">
+  <div class="kode-error display-1 fw-bold">403</div>
+  <div class="ikon-kartu ikon-merah mx-auto mb-4"><i class="bi bi-shield-lock-fill"></i></div>
+  <h1 class="fw-bold">Forbidden — Akses Ditolak</h1>
+  <p class="text-muted mx-auto" style="max-width: 620px;">
+    Anda sudah login sebagai <strong>{{ session.get('username') }}</strong>
+    dengan peran <strong>{{ session.get('role') }}</strong>, tetapi peran tersebut
+    tidak memiliki hak akses ke halaman ini. Otorisasi diperiksa langsung di
+    server oleh decorator <code>role_required</code> — bukan hanya menyembunyikan menu.
+  </p>
+  <a href="{{ url_for('index') }}" class="btn btn-primary mt-2">
+    <i class="bi bi-house me-2"></i>Kembali ke Beranda
+  </a>
+</section>
+{% endblock %}

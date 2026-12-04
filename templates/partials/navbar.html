@@ -1,0 +1,75 @@
+<!-- NAVBAR — menu aktif dinamis memakai request.endpoint -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('index') }}">
+      <i class="bi bi-mortarboard-fill me-2"></i>Profil Mahasiswa
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menuNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+
+        {% if session.get('username') %}
+        {# SUDAH LOGIN #}
+        <li class="nav-item">
+          <span class="nav-link salam-user">
+            <i class="bi bi-person-circle me-1"></i>{{ session.get('nama') or session.get('username') }}
+          </span>
+        </li>
+
+        {% if session.get('role') == 'admin' %}
+        {# menu khusus peran admin #}
+        <li class="nav-item">
+          <a class="nav-link {{ 'active' if request.endpoint == 'admin_dashboard' }}"
+             href="{{ url_for('admin_dashboard') }}">Dashboard Admin</a>
+        </li>
+        {% else %}
+        {# menu peran mahasiswa #}
+        <li class="nav-item">
+          <a class="nav-link {{ 'active' if request.endpoint == 'index' }}"
+             href="{{ url_for('index') }}">Beranda</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {{ 'active' if request.endpoint == 'nilai' }}"
+             href="{{ url_for('nilai') }}">Nilai Matakuliah</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {{ 'active' if request.endpoint == 'ipk' }}"
+             href="{{ url_for('ipk') }}">IPK</a>
+        </li>
+        {% endif %}
+
+        {# halaman publik + tombol logout (semua user yang login) #}
+        <li class="nav-item">
+          <a class="nav-link {{ 'active' if request.endpoint == 'kontak' }}"
+             href="{{ url_for('kontak') }}">Kontak</a>
+        </li>
+        <li class="nav-item mt-2 mt-lg-0">
+          <a class="btn btn-outline-info btn-sm ms-lg-3" href="{{ url_for('logout') }}">
+            <i class="bi bi-box-arrow-right me-1"></i>Logout
+          </a>
+        </li>
+
+        {% else %}
+        {# TAMU (belum login) #}
+        <li class="nav-item">
+          <a class="nav-link {{ 'active' if request.endpoint == 'kontak' }}"
+             href="{{ url_for('kontak') }}">Kontak</a>
+        </li>
+        <li class="nav-item mt-2 mt-lg-0">
+          <a class="btn btn-info btn-sm ms-lg-3 text-white" href="{{ url_for('login') }}">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Login
+          </a>
+        </li>
+        {% endif %}
+
+        <li class="nav-item mt-2 mt-lg-0">
+          <button id="tombolMode" class="btn btn-outline-info btn-sm ms-lg-2">
+            <i class="bi bi-moon-stars-fill me-1"></i>Mode Gelap
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

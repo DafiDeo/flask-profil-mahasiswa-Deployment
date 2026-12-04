@@ -1,0 +1,25 @@
+{# Tugas Individu 8 — halaman error 404 Not Found (URL tidak dikenal). #}
+{% extends "base.html" %}
+
+{% block title %}404 — Tidak Ditemukan{% endblock %}
+
+{% block content %}
+<section class="halaman-error container py-5 text-center">
+  <div class="kode-error display-1 fw-bold">404</div>
+  <div class="ikon-kartu ikon-abu mx-auto mb-4"><i class="bi bi-compass"></i></div>
+  <h1 class="fw-bold">Halaman Tidak Ditemukan</h1>
+  <p class="text-muted mx-auto" style="max-width: 620px;">
+    Alamat yang Anda buka tidak ada di aplikasi ini. Periksa kembali URL,
+    atau gunakan tombol di bawah untuk kembali.
+  </p>
+  {% if session.get('username') %}
+  <a href="{{ url_for('index') }}" class="btn btn-primary mt-2">
+    <i class="bi bi-house me-2"></i>Kembali ke Beranda
+  </a>
+  {% else %}
+  <a href="{{ url_for('login') }}" class="btn btn-primary mt-2">
+    <i class="bi bi-box-arrow-in-right me-2"></i>Menuju Halaman Login
+  </a>
+  {% endif %}
+</section>
+{% endblock %}

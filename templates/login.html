@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section class="halaman-login container py-5">
+  <div class="row justify-content-center w-100">
+    <div class="col-md-7 col-lg-5 col-xl-4">
+
+      <!-- KEPALA HALAMAN -->
+      <div class="text-center mb-4">
+        <div class="ikon-kartu ikon-cyan mx-auto mb-3"><i class="bi bi-shield-lock"></i></div>
+        <h1 class="fw-bold">Login</h1>
+        <p class="text-muted mb-0">
+          Masuk untuk membuka data akademik. Peran <strong>admin</strong>
+          mendapat akses dashboard, peran <strong>mahasiswa</strong> membuka
+          halaman profil, nilai, dan IPK.
+        </p>
+      </div>
+
+      <!-- FORM LOGIN (Flask-WTF: LoginForm) -->
+      <div class="card kartu-login shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+          <form method="POST" action="{{ url_for('login') }}" novalidate>
+
+            {# token CSRF wajib — tanpa ini POST login ditolak 400 #}
+            {{ form.hidden_tag() }}
+
+            <!-- USERNAME: DataRequired + Length(3-20) -->
+            <div class="mb-3">
+              {{ form.username.label(class="form-label fw-semibold") }}
+              <div class="input-group has-validation">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""),
+                                placeholder="masukkan username") }}
+                {% for e in form.username.errors %}
+                <div class="invalid-feedback d-block">{{ e }}</div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <!-- PASSWORD: DataRequired (isi tidak terlihat, PasswordField) -->
+            <div class="mb-4">
+              {{ form.password.label(class="form-label fw-semibold") }}
+              <div class="input-group has-validation">
+                <span class="input-group-text"><i class="bi bi-key"></i></span>
+                {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""),
+                                placeholder="masukkan password") }}
+                {% for e in form.password.errors %}
+                <div class="invalid-feedback d-block">{{ e }}</div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2">
+              <i class="bi bi-box-arrow-in-right me-2"></i>{{ form.submit.label.text }}
+            </button>
+          </form>
+        </div>
+        <div class="card-footer bg-white border-0 text-center pb-4">
+          <small class="text-muted">
+            <i class="bi bi-shield-check me-1"></i>
+            Password diverifikasi lewat hash (tidak pernah disimpan teks asli) &amp; form dilindungi token CSRF.
+          </small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
