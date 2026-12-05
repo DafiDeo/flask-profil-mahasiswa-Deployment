@@ -61,14 +61,14 @@ BOBOT_NILAI = {
 
 PENGGUNA = {
     "admin": {
-        "nama": "Administrator FTEIC",
+        "nama": "Administrator SISTEKIN",
         "password": generate_password_hash("admin123"),
         "role": "admin",
     },
     "dafi": {
         "nama": "Dafi Deo Ananda Nurrokhim",
         "password": generate_password_hash("dafi1234"),
-        "role": "Dafi",
+        "role": "dafi",
     },
 }
 
