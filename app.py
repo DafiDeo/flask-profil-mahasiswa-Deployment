@@ -76,7 +76,7 @@ PENGGUNA = {
 #  FUNGSI BANTU (pengolahan list Python)
 
 def hitung_total_sks(daftar):
-    """Menjumlahkan seluruh SKS dengan perulangan for."""
+    
     total = 0
     for mk in daftar:
         total += mk["sks"]
@@ -84,7 +84,7 @@ def hitung_total_sks(daftar):
 
 
 def hitung_ip(daftar):
-    """Menghitung IP = total (bobot x SKS) dibagi total SKS."""
+    
     total_poin = 0
     for mk in daftar:
         total_poin += mk["bobot"] * mk["sks"]
@@ -92,7 +92,7 @@ def hitung_ip(daftar):
 
 
 def hitung_statistik():
-    """Menyusun data stat card dashboard langsung dari list Python."""
+    
     total_sks = hitung_total_sks(data_matakuliah)
     ip_semester = hitung_ip(data_matakuliah)
     ipk_terakhir = data_semester[-1]["ipk"]  # ambil IPK terakhir dari list semester
@@ -108,12 +108,7 @@ def hitung_statistik():
 # DECORATOR AUTENTIKASI & OTORISASI (TUGAS INDIVIDU 8)
 
 def login_required(f):
-    """AUTENTIKASI: route hanya untuk yang sudah login.
-
-    Deteksinya dari session: bila kunci "username" belum ada di session,
-    user diarahkan ke halaman /login dengan pesan peringatan.
-    @wraps menjaga nama fungsi asli (penting agar url_for tetap bekerja).
-    """
+    
     @wraps(f)
     def pembungkus(*args, **kwargs):
         if "username" not in session:
@@ -124,13 +119,7 @@ def login_required(f):
 
 
 def role_required(*roles):
-    """OTORISASI (RBAC): route hanya untuk peran tertentu.
-
-    Dipasang DI BAWAH login_required (login dulu dicek, baru peran).
-    Bila session['role'] tidak masuk daftar roles, request dihentikan
-    dengan abort(403) — pengecekan dilakukan DI SERVER, bukan sekadar
-    menyembunyikan menu di template.
-    """
+    
     def decorator(f):
         @wraps(f)
         def pembungkus(*args, **kwargs):
@@ -146,25 +135,21 @@ def role_required(*roles):
 @app.route("/")
 @login_required
 def index():
-    """Halaman beranda: hero + kartu profil.
-
-    Tugas 8: halaman ini memuat data akademik sehingga dilindungi
-    login_required — tamu yang membuka / diarahkan ke /login.
-    """
+   
     return render_template("index.html", profil=profil)
 
 
 @app.route("/nilai")
 @login_required
 def nilai():
-    """Halaman nilai matakuliah: tabel interaktif (render oleh JavaScript)."""
+    
     return render_template("nilai.html")
 
 
 @app.route("/ipk")
 @login_required
 def ipk():
-    """Halaman IPK: kartu IPK + rekap semester (dirender JavaScript)."""
+    
     return render_template("ipk.html", profil=profil)
 
 
@@ -172,12 +157,7 @@ def ipk():
 
 @app.route("/kontak", methods=["GET", "POST"])
 def kontak():
-    """Form kontak publik (KontakForm).
-
-    Halaman ini sengaja TIDAK dilindungi login: tujuannya memudahkan
-    pengunjung (termasuk tamu yang belum login) menghubungi mahasiswa,
-    jadi menjadi contoh halaman PUBLIK di samping halaman berproteksi.
-    """
+    
     form = KontakForm()
     if form.validate_on_submit():  # POST + semua validator lolos + token CSRF valid
         flash(
@@ -193,16 +173,7 @@ def kontak():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-    """Halaman login (GET menampilkan form, POST memproses).
-
-    Alur sesuai materi Pertemuan 13:
-      1. Cari username di dictionary PENGGUNA.
-      2. Cocokkan password dengan check_password_hash() terhadap hash.
-      3. Bila cocok: session.clear() lalu simpan identitas + role di session.
-      4. Redirect sesuai peran: admin -> dashboard admin, mahasiswa -> beranda.
-    Pesan gagal SELALU sama ("Username atau password salah") — tidak
-    membocorkan apakah username terdaftar atau password yang salah.
-    """
+    
     form = LoginForm()
     if form.validate_on_submit():  # POST + validator lolos + token CSRF valid
         pengguna = PENGGUNA.get(form.username.data)
@@ -222,7 +193,7 @@ def login():
 
 @app.route("/logout")
 def logout():
-    """Logout: hapus seluruh isi session lalu arahkan ke halaman login."""
+    
     session.clear()
     flash("Anda telah keluar dari sistem.", "info")
     return redirect(url_for("login"))
@@ -232,13 +203,7 @@ def logout():
 @login_required
 @role_required("admin")
 def admin_dashboard():
-    """Dashboard admin: sidebar + stat card + tabel data + form tambah
-    matakuliah (Tugas 7) + daftar pengguna sistem (Tugas 8).
-
-    Tugas 8: route ini kini dilindungi DUA decorator — login_required
-    (harus login) dan role_required("admin") (harus berperan admin).
-    Mahasiswa yang login tetap ditolak dengan 403 Forbidden.
-    """
+   
     form = MatakuliahForm()
     if form.validate_on_submit():
         data_matakuliah.append({
